@@ -1,0 +1,216 @@
+:root {
+  --bg: #e6e8ed;
+  --panel: #ffffff;
+  --ink: #14171f;
+  --abu: #636976;
+  --garis: #cfd3dc;
+  --frame: #1b2a49;
+  --font-judul: "Syne", system-ui, sans-serif;
+  --font-isi: "Manrope", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-isi);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+:focus-visible { outline: 3px solid #e0a100; outline-offset: 3px; }
+
+/* TOPBAR */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 18px clamp(16px, 4vw, 48px);
+}
+.brand { font-family: var(--font-judul); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; }
+.privasi { color: var(--abu); font-size: 0.88rem; }
+
+/* LAYOUT UTAMA */
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  grid-template-areas:
+    "kamera hasil"
+    "kontrol hasil";
+  gap: 22px clamp(20px, 4vw, 56px);
+  align-items: start;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 4px clamp(16px, 4vw, 48px) 56px;
+}
+.kamera { grid-area: kamera; }
+.kontrol { grid-area: kontrol; }
+.hasil { grid-area: hasil; position: sticky; top: 16px; }
+
+/* VIEWFINDER */
+.viewfinder {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0d0f14;
+  box-shadow: 0 0 0 6px var(--frame), 0 24px 44px -24px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.4s ease;
+}
+.viewfinder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: block;
+}
+.kamera-kosong {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: #c4c9d4;
+  text-align: center;
+  padding: 20px;
+}
+.kamera-kosong p { margin: 0; }
+.viewfinder.nyala .kamera-kosong { display: none; }
+
+.hitung {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-judul);
+  font-weight: 800;
+  font-size: clamp(6rem, 22vw, 12rem);
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.flash.nyala { animation: kilat 0.45s ease-out; }
+@keyframes kilat { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+
+.status { margin: 14px 2px 0; color: var(--abu); min-height: 1.6em; }
+
+/* KONTROL */
+.kontrol {
+  background: var(--panel);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.grup h2, .grup label h2 {
+  font-family: var(--font-judul);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+.baris-dua { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 22px; }
+
+.swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+.swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--panel);
+  box-shadow: 0 0 0 1.5px var(--garis);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease;
+}
+.swatch:hover { transform: scale(1.08); }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.nama-frame { margin: 10px 0 0; font-weight: 700; }
+
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button {
+  font: 500 0.92rem var(--font-isi);
+  padding: 9px 14px;
+  border: 1.5px solid var(--garis);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.seg button:hover { border-color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+#caption {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1.5px solid var(--garis);
+  border-radius: 10px;
+  background: var(--bg);
+}
+#caption:focus { border-color: var(--ink); }
+
+.aksi { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.btn {
+  font: 700 1rem var(--font-isi);
+  padding: 14px 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); opacity: 0.9; }
+.btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.btn-garis { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-terang { background: #fff; color: var(--ink); }
+
+/* HASIL */
+.kertas-strip {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0 24px;
+}
+#strip {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  box-shadow: 0 22px 40px -20px rgba(0, 0, 0, 0.55);
+  transform: rotate(1.6deg);
+  transition: transform 0.3s ease;
+}
+.btn-unduh { width: 100%; }
+
+/* RESPONSIF */
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "kamera" "kontrol" "hasil";
+  }
+  .hasil { position: static; }
+  #strip { max-height: none; width: min(100%, 420px); }
+}
+@media (max-width: 520px) {
+  .baris-dua { grid-template-columns: minmax(0, 1fr); }
+  .btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation-duration: 0.01ms !important; }
+}
