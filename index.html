@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilik Foto | Photobooth Online</title>
+  <meta name="description" content="Photobooth online langsung dari browser. Pilih frame Dongker, Alkateri, dan warna lain, ambil foto, lalu unduh strip fotomu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">Bilik Foto</span>
+  <span class="privasi">Fotomu diproses di perangkatmu, tidak ada yang diunggah ke server.</span>
+</header>
+
+<main class="app">
+
+  <!-- KAMERA -->
+  <section class="kamera" aria-label="Kamera">
+    <div class="viewfinder" id="viewfinder">
+      <video id="video" playsinline muted autoplay></video>
+      <div class="kamera-kosong" id="kamera-kosong">
+        <p>Kamera belum menyala.</p>
+        <button class="btn btn-terang" id="btn-kamera" type="button">Nyalakan kamera</button>
+      </div>
+      <div class="hitung" id="hitung" aria-hidden="true"></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite">Pilih frame dan layout, lalu tekan Mulai foto.</p>
+  </section>
+
+  <!-- PENGATURAN -->
+  <section class="kontrol" aria-label="Pengaturan">
+    <div class="grup">
+      <h2>Frame</h2>
+      <div class="swatches" id="swatches" role="group" aria-label="Pilih warna frame"></div>
+      <p class="nama-frame" id="nama-frame">Dongker</p>
+    </div>
+
+    <div class="grup">
+      <h2>Layout</h2>
+      <div class="seg" id="seg-layout" role="group" aria-label="Pilih layout">
+        <button type="button" data-val="strip3" aria-pressed="false">Strip 3 foto</button>
+        <button type="button" data-val="strip4" aria-pressed="true">Strip 4 foto</button>
+        <button type="button" data-val="grid4" aria-pressed="false">Kotak 2x2</button>
+      </div>
+    </div>
+
+    <div class="baris-dua">
+      <div class="grup">
+        <h2>Hitung mundur</h2>
+        <div class="seg" id="seg-timer" role="group" aria-label="Pilih waktu hitung mundur">
+          <button type="button" data-val="3" aria-pressed="true">3 detik</button>
+          <button type="button" data-val="5" aria-pressed="false">5 detik</button>
+        </div>
+      </div>
+      <div class="grup">
+        <h2>Filter</h2>
+        <div class="seg" id="seg-filter" role="group" aria-label="Pilih filter">
+          <button type="button" data-val="normal" aria-pressed="true">Asli</button>
+          <button type="button" data-val="bw" aria-pressed="false">Hitam putih</button>
+          <button type="button" data-val="sepia" aria-pressed="false">Sepia</button>
+          <button type="button" data-val="film" aria-pressed="false">Film</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grup">
+      <label for="caption"><h2>Tulisan di bawah strip</h2></label>
+      <input id="caption" type="text" maxlength="28" value="Bilik Foto" autocomplete="off">
+    </div>
+
+    <div class="aksi">
+      <button class="btn" id="btn-mulai" type="button">Mulai foto</button>
+      <button class="btn btn-garis" id="btn-ulang" type="button" disabled>Ulang</button>
+    </div>
+  </section>
+
+  <!-- HASIL -->
+  <aside class="hasil" aria-label="Hasil strip foto">
+    <div class="kertas-strip">
+      <canvas id="strip" aria-label="Pratinjau strip foto"></canvas>
+    </div>
+    <button class="btn btn-unduh" id="btn-unduh" type="button" disabled>Unduh strip (PNG)</button>
+  </aside>
+
+</main>
+
+<canvas id="tmp" hidden></canvas>
+<script src="script.js"></script>
+</body>
+</html>
